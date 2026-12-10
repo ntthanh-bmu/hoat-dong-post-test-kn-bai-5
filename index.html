@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bài 5 — Thực hành tốt phòng kiểm nghiệm thuốc (GLP): Hoạt động Post-test</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --lab:#146C7A;
+  --lab-deep:#0B4A56;
+  --lab-mid:#5B93A0;
+  --lab-pale:#E6F2F4;
+  --lab-mist:#F2F7F8;
+  --blood:#C0392B;
+  --blood-soft:#FBEAE8;
+  --ink:#1D2A33;
+  --ink-soft:#42545F;
+  --line:#C3D3D8;
+  --card:#FFFFFF;
+  --ok:#1E8449;
+  --ok-soft:#E6F4EC;
+  --warn:#9A6B12;
+  --chip:#FFFFFF;
+  --pool:#EFF6F7;
+  --shadow:0 1px 3px rgba(11,74,86,.14),0 4px 14px rgba(11,74,86,.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --lab:#7FBFC9;
+    --lab-deep:#0B2A33;
+    --lab-mid:#6FA3AD;
+    --lab-pale:#17383F;
+    --lab-mist:#122A30;
+    --blood:#E88A7D;
+    --blood-soft:#3A211D;
+    --ink:#E7EEF2;
+    --ink-soft:#A9BCC7;
+    --line:#33505F;
+    --card:#182A32;
+    --ok:#7CC79B;
+    --ok-soft:#173528;
+    --warn:#E0BC6A;
+    --chip:#1E3345;
+    --pool:#132930;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--lab-pale) 0,var(--lab-mist) 340px,var(--lab-mist) 100%);
+  line-height:1.55;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--lab-deep) 0%,#146C7A 62%,#1F7A8A 100%);color:#F2F6F8}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(160deg,#081E25 0%,#0F3540 62%,#14424E 100%)}}
+header .wrap{padding-top:26px;padding-bottom:20px;position:relative;z-index:2}
+header h1{font-size:clamp(22px,5.4vw,32px);line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:.1px}
+header .lead{margin:0;font-size:15.5px;color:#C9D9E2}
+header .meta{margin:10px 0 0;font-size:13px;color:#9FB8C7}
+.lab-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lab-art svg{width:100%;height:100%;display:block}
+.hero-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-fig{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#DCE8EF}
+.hero-fig svg{flex:none}
+section.act{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:22px;padding:20px 18px 22px}
+section.act>h2{margin:0 0 4px;font-size:20px;line-height:1.3;color:var(--lab)}
+.meta{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+.de-bai{border-left:4px solid var(--lab-mid);background:var(--pool);border-radius:0 var(--radius) var(--radius) 0;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.de-bai strong{color:var(--lab)}
+h3.part-title{font-size:16.5px;margin:20px 0 8px;color:var(--ink)}
+h3.part-title:first-of-type{margin-top:4px}
+.small-hint{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  appearance:none;border-radius:var(--radius);border:1.5px solid var(--lab);
+  background:var(--lab);color:#fff;font-size:15px;font-weight:600;padding:11px 20px;min-height:44px;cursor:pointer;
+}
+@media (prefers-color-scheme: dark){.btn{background:#2A6B78;border-color:#2A6B78;color:#F0F6FA}}
+.btn.ghost{background:transparent;color:var(--lab)}
+@media (prefers-color-scheme: dark){.btn.ghost{color:var(--lab);background:transparent}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
+.feedback{border-radius:var(--radius);padding:12px 14px;margin-top:14px;font-size:14.5px;display:none}
+.feedback.show{display:block;background:var(--pool);border:1.5px solid var(--lab)}
+.feedback p{margin:0}
+.feedback p+p{margin-top:6px}
+.feedback ul{margin:8px 0 0;padding-left:20px}
+.feedback li+li{margin-top:4px}
+.feedback .score{font-weight:700;color:var(--lab)}
+.hint-box{border:1.5px solid var(--lab);background:var(--lab-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px}
+.hint-box p{margin:0 0 6px}
+.hint-box ul{margin:0;padding-left:20px}
+.hint-box li+li{margin-top:4px}
+.retry-reminder{border:1.5px solid var(--warn);background:var(--lab-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px;font-weight:600}
+.retry-reminder p{margin:0}
+.chip{
+  appearance:none;border:1.5px solid var(--lab-mid);background:var(--chip);color:var(--ink);
+  border-radius:var(--radius);padding:10px 12px;font-size:14px;line-height:1.4;cursor:grab;text-align:left;
+  min-height:44px;box-shadow:0 1px 2px rgba(11,74,86,.12);
+}
+.chip.selected{border-color:var(--lab);background:var(--lab-pale);outline:2px solid var(--lab);outline-offset:1px;font-weight:600}
+.chip.matched{border-color:var(--ok);background:var(--ok-soft);font-weight:600}
+.chip.wrong-mark{border-color:var(--blood);background:var(--blood-soft)}
+.chip.paired{border-color:var(--lab);background:var(--lab-pale)}
+.chip .tag{font-weight:700;color:var(--lab);margin-right:6px}
+.chip .match-to{display:block;font-size:13px;font-weight:700;color:var(--lab);margin-top:4px}
+/* HĐ4 cloze */
+.cloze p{font-size:15px;line-height:1.9}
+.blank-wrap{white-space:nowrap}
+.blank-num{font-weight:700;color:var(--lab);font-size:13px}
+.blank{
+  width:170px;max-width:70vw;border:1.5px solid var(--lab-mid);border-radius:8px;
+  padding:6px 9px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);margin:0 2px;
+}
+.blank.right{border-color:var(--ok);background:var(--ok-soft)}
+.blank.wrong{border-color:var(--blood);background:var(--blood-soft)}
+.answer-note{display:none;font-size:13px;color:var(--ok);font-weight:600}
+.answer-note.show{display:inline}
+/* HĐ5 part A */
+.card-bank{display:flex;flex-wrap:wrap;gap:8px;border:1.5px dashed var(--lab-mid);border-radius:var(--radius);background:var(--pool);padding:12px;min-height:60px}
+.dcard{border-radius:999px}
+.bins{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.bins{grid-template-columns:1fr 1fr}}
+.bin{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;min-height:110px;background:var(--card)}
+.bin.drag-over{border-color:var(--lab);background:var(--lab-pale)}
+.bin-head{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--lab)}
+.bin-body{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.match-msg{font-size:14px;color:var(--ink-soft);margin:10px 0 0;min-height:20px}
+.match-msg.warn{color:var(--warn);font-weight:600}
+/* HĐ5 part B */
+.match-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.match-grid{grid-template-columns:1fr 1fr}}
+.col-head{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.col-a,.col-b{display:flex;flex-direction:column;gap:8px}
+.col-a .chip,.col-b .chip{width:100%}
+/* HĐ6 */
+.case{border:1.5px solid var(--line);border-radius:12px;padding:16px 14px;margin-top:18px}
+.case>h3{margin:0 0 8px;font-size:17px;color:var(--lab)}
+.stem{background:var(--pool);border-radius:var(--radius);padding:12px 14px;font-size:14.5px;margin:0 0 6px}
+.ask{font-size:14.5px;font-weight:600;margin:0 0 10px}
+textarea.answer{
+  width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:10px 12px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);resize:vertical;
+}
+.model{display:none;margin-top:14px;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:var(--radius);padding:12px 14px;font-size:14.5px}
+.model.show{display:block}
+.model-text p{margin:0}
+.model .hint{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
+ul.criteria{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+ul.criteria li{margin-top:8px}
+ul.criteria label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14px}
+ul.criteria input{margin-top:3px;flex:none}
+ul.criteria .pts{margin-left:auto;font-weight:700;color:var(--lab);white-space:nowrap}
+.case-score{font-size:14px;font-weight:700;color:var(--lab);margin:10px 0 0}
+.case-status{font-size:14px;font-weight:700;color:var(--lab);margin-top:12px}
+.grand-score{display:none;margin-top:16px;font-size:15px;font-weight:700;color:var(--lab);background:var(--lab-pale);border-radius:var(--radius);padding:10px 14px}
+.grand-score.show{display:block}
+ul.selfcheck{margin:6px 0 0;padding-left:20px}
+ul.selfcheck li+li{margin-top:4px}
+@media(max-width:400px){
+  section.act{padding:16px 12px 18px}
+  .blank{width:130px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lab-art" aria-hidden="true">
+    <svg viewBox="0 0 880 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="labg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7FBFC9" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#7FBFC9" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-20 0 C150 60 260 20 420 55 C580 90 700 30 900 70 L900 0 Z" fill="url(#labg)"/>
+      <path d="M-20 30 C180 95 330 45 520 85 C660 112 780 70 900 100 L900 0 L-20 0 Z" fill="url(#labg)" opacity=".55"/>
+      <circle cx="742" cy="52" r="17" fill="#1E8449" opacity=".85"/>
+      <path d="M734 52 l6 6 l11 -13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="800" cy="34" r="10" fill="#1F618D" opacity=".8"/>
+      <circle cx="818" cy="44" r="7" fill="#1F618D" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h1>Bài 5 — Thực hành tốt phòng kiểm nghiệm thuốc (GLP): Hoạt động Post-test</h1>
+    <p class="lead">Đã qua Post-test 5 câu — giờ kiểm tra lại bằng các hình thức khác: điền tần số hiệu chỉnh, kéo–thả mẫu thử, nối thuật ngữ và viết phương án kiểm soát quy trình.</p>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 5: Thực hành tốt phòng kiểm nghiệm thuốc (GLP)</p>
+    <div class="hero-icons" aria-hidden="true">
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M9 3h6M10 3v5l-4.5 9a2.4 2.4 0 0 0 2.1 3.5h8.8a2.4 2.4 0 0 0 2.1-3.5L14 8V3"/><path d="M7.5 14h9" stroke-linecap="round"/></svg>
+        Lọ mẫu thử có nhãn
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M12 3v18M5 21h14M12 6l-5 7a2.8 2.8 0 0 0 5 0l-2.5-3.5M12 6l5 7a2.8 2.8 0 0 1-5 0l2.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Cân phân tích
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3" stroke-linecap="round"/></svg>
+        Quy trình thao tác chuẩn (SOP)
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><circle cx="8" cy="13" r="4.5"/><circle cx="16.5" cy="13" r="4.5"/><path d="M12.5 13h-1M4 9l3 2M20 9l-3 2" stroke-linecap="round"/></svg>
+        Kính bảo hộ phòng kiểm nghiệm
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sổ lý lịch máy và nhãn hiệu chỉnh
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HĐ4 ================= -->
+  <section class="act" id="hd4">
+    <h2>HĐ4 — Điền từ còn thiếu về tần số hiệu chỉnh và chất chuẩn</h2>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 5: Thực hành tốt phòng kiểm nghiệm thuốc (GLP) · LO5, LO7 · khoảng 10 phút</p>
+    <div class="de-bai"><strong>Đề bài:</strong> Hãy điền từ/số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</div>
+    <div class="cloze">
+      <h3 class="part-title">Đoạn A — Tần số hiệu chỉnh</h3>
+      <p>
+        Nếu thiết bị không có quy định riêng, tần số hiệu chỉnh thực hiện đúng theo quy định chung: máy đo pH được đánh giá bằng các dung dịch đệm chuẩn
+        <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1" /><span class="answer-note" data-note="1"></span></span>;
+        máy quang phổ hấp thu tử ngoại hiệu chỉnh
+        <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2" /><span class="answer-note" data-note="2"></span></span>
+        song phải được kiểm tra
+        <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3" /><span class="answer-note" data-note="3"></span></span>
+        về độ tin cậy của bước sóng; cân phân tích và máy HPLC hiệu chỉnh
+        <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4" /><span class="answer-note" data-note="4"></span></span>.
+      </p>
+      <h3 class="part-title">Đoạn B — Hóa chất và chất chuẩn</h3>
+      <p>
+        Nước sử dụng trong phòng thử nghiệm được coi như
+        <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5" /><span class="answer-note" data-note="5"></span></span>.
+        Thuốc thử phải được mua từ nhà cung cấp
+        <span class="blank-wrap"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6" /><span class="answer-note" data-note="6"></span></span>
+        và phải kèm theo chứng chỉ phân tích và tài liệu về dữ liệu an toàn của nguyên vật liệu, nếu có yêu cầu. Chất chuẩn được sử dụng cho thử nghiệm bao gồm chất chuẩn đối chiếu
+        <span class="blank-wrap"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7" /><span class="answer-note" data-note="7"></span></span>
+        và chuẩn đối chiếu
+        <span class="blank-wrap"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8" /><span class="answer-note" data-note="8"></span></span>.
+      </p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="hd4-check" type="button">Kiểm tra</button>
+      <button class="btn ghost" id="hd4-reset" type="button" disabled>Làm lại</button>
+    </div>
+    <div class="feedback" id="hd4-feedback" role="status"></div>
+  </section>
+
+  <!-- ================= HĐ5 ================= -->
+  <section class="act" id="hd5">
+    <h2>HĐ5 — Kéo–thả mẫu thử vào phạm vi áp dụng và nối thuật ngữ với định nghĩa</h2>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 5: Thực hành tốt phòng kiểm nghiệm thuốc (GLP) · LO1, LO3 · khoảng 10 phút</p>
+    <div class="de-bai"><strong>Đề bài:</strong> Hãy kéo từng thẻ mẫu thử trong bảng dưới đây vào đúng ô (Thuộc phạm vi áp dụng của GLP hoặc Không thuộc phạm vi áp dụng của GLP) — có 3 thẻ không thuộc phạm vi áp dụng. Phần B: hãy nối mỗi thuật ngữ ở Cột A với đúng định nghĩa ở Cột B — có 2 ý gây nhiễu ở Cột B, đều là nội dung thật trong bài giảng nhưng không phải định nghĩa của thuật ngữ đó.</div>
+
+    <h3 class="part-title">Phần A — Kéo thả các thẻ mẫu thử trong bảng dưới đây vào đúng ô phạm vi áp dụng</h3>
+    <p class="small-hint">10 thẻ mẫu thử. Mỗi thẻ chỉ đúng với một ô. Trên điện thoại: chạm một thẻ rồi chạm ô đích.</p>
+    <div class="card-bank" id="bank-a">
+      <button type="button" class="chip dcard" data-card="a5" draggable="true"><span>Phụ gia thực phẩm</span></button>
+      <button type="button" class="chip dcard" data-card="a9" draggable="true"><span>Máu</span></button>
+      <button type="button" class="chip dcard" data-card="a2" draggable="true"><span>Hóa chất bảo vệ thực vật</span></button>
+      <button type="button" class="chip dcard" data-card="a8" draggable="true"><span>Vắc xin</span></button>
+      <button type="button" class="chip dcard" data-card="a4" draggable="true"><span>Thuốc thú y</span></button>
+      <button type="button" class="chip dcard" data-card="a1" draggable="true"><span>Dược phẩm</span></button>
+      <button type="button" class="chip dcard" data-card="a10" draggable="true"><span>Sản phẩm sinh học</span></button>
+      <button type="button" class="chip dcard" data-card="a7" draggable="true"><span>Hóa chất công nghiệp</span></button>
+      <button type="button" class="chip dcard" data-card="a3" draggable="true"><span>Mỹ phẩm</span></button>
+      <button type="button" class="chip dcard" data-card="a6" draggable="true"><span>Phụ gia thức ăn chăn nuôi</span></button>
+    </div>
+    <div class="bins" id="bins-a">
+      <div class="bin" data-bin="in">
+        <p class="bin-head">Thuộc phạm vi áp dụng của GLP</p>
+        <div class="bin-body"></div>
+      </div>
+      <div class="bin" data-bin="out">
+        <p class="bin-head">Không thuộc phạm vi áp dụng của GLP</p>
+        <div class="bin-body"></div>
+      </div>
+    </div>
+    <p class="match-msg" data-msg="A" role="status"></p>
+    <div class="btn-row">
+      <button class="btn" type="button" data-check="A">Kiểm tra Phần A</button>
+      <button class="btn ghost" type="button" data-reset="A" disabled>Làm lại Phần A</button>
+    </div>
+    <div class="feedback" data-feedback="A"></div>
+
+    <h3 class="part-title">Phần B — Nối thuật ngữ với định nghĩa</h3>
+    <p class="small-hint">6 thuật ngữ ở Cột A, 8 ý ở Cột B — có 2 ý gây nhiễu. Chạm một thuật ngữ ở Cột A rồi chạm ý tương ứng ở Cột B, hoặc kéo–thả.</p>
+    <div class="match-grid" data-part="B">
+      <div>
+        <p class="col-head">Cột A — Thuật ngữ</p>
+        <div class="col-a">
+          <button type="button" class="chip" data-side="a" data-key="1" draggable="true"><span class="tag">1</span><span>Tiêu chuẩn chấp nhận của kết quả phân tích</span></button>
+          <button type="button" class="chip" data-side="a" data-key="2" draggable="true"><span class="tag">2</span><span>Báo cáo kết quả phân tích</span></button>
+          <button type="button" class="chip" data-side="a" data-key="3" draggable="true"><span class="tag">3</span><span>Độ không đảm bảo đo</span></button>
+          <button type="button" class="chip" data-side="a" data-key="4" draggable="true"><span class="tag">4</span><span>Kiểm nghiệm (kiểm soát chất lượng)</span></button>
+          <button type="button" class="chip" data-side="a" data-key="5" draggable="true"><span class="tag">5</span><span>Hệ thống quản lý chất lượng</span></button>
+          <button type="button" class="chip" data-side="a" data-key="6" draggable="true"><span class="tag">6</span><span>Sổ tay chất lượng</span></button>
+        </div>
+      </div>
+      <div>
+        <p class="col-head">Cột B — Định nghĩa</p>
+        <div class="col-b">
+          <button type="button" class="chip" data-side="b" data-key="a" draggable="true"><span class="tag">a</span><span>Các giá trị được xác định trước và được văn bản hóa mà kết quả phân tích phải nằm trong giới hạn hoặc vượt giới hạn được nêu trong tiêu chuẩn chất lượng</span></button>
+          <button type="button" class="chip" data-side="b" data-key="b" draggable="true"><span class="tag">b</span><span>Một báo cáo kết quả phân tích thường bao gồm một mô tả của quy trình thử nghiệm đã sử dụng, các kết quả phân tích, thảo luận và kết luận và/hoặc khuyến nghị gửi thêm một hoặc nhiều mẫu để thử nghiệm</span></button>
+          <button type="button" class="chip" data-side="b" data-key="c" draggable="true"><span class="tag">c</span><span>Tham số không âm đặc trưng cho sự phân tán của các giá trị bằng số của một đối tượng (chất phân tích), dựa trên các thông tin được sử dụng</span></button>
+          <button type="button" class="chip" data-side="b" data-key="d" draggable="true"><span class="tag">d</span><span>Tất cả các biện pháp được thực hiện, bao gồm cả việc thiết lập các tiêu chuẩn chất lượng, lấy mẫu, thử nghiệm và trả lời kết quả, để đảm bảo rằng nguyên liệu thô, sản phẩm trung gian, vật liệu đóng gói và thành phẩm phù hợp với tiêu chuẩn chất lượng đã thiết lập về định tính, hàm lượng/nồng độ, độ tinh khiết và các đặc điểm khác</span></button>
+          <button type="button" class="chip" data-side="b" data-key="e" draggable="true"><span class="tag">e</span><span>Một cơ cấu hạ tầng thích hợp, bao gồm cơ cấu tổ chức, các quy trình, quá trình và các nguồn lực, và các hoạt động một cách có hệ thống cần thiết để đảm bảo với độ tin cậy nhất định rằng một sản phẩm hoặc dịch vụ sẽ đáp ứng được các yêu cầu về chất lượng</span></button>
+          <button type="button" class="chip" data-side="b" data-key="f" draggable="true"><span class="tag">f</span><span>Tài liệu mô tả các yếu tố khác nhau của hệ thống quản lý chất lượng để đảm bảo chất lượng của các kết quả thử nghiệm được thực hiện bởi phòng thí nghiệm</span></button>
+          <button type="button" class="chip" data-side="b" data-key="g" draggable="true"><span class="tag">g</span><span>Danh sách các quy trình thử nghiệm áp dụng cho một mẫu cụ thể cùng với kết quả thu được và các tiêu chuẩn chấp nhận được áp dụng</span></button>
+          <button type="button" class="chip" data-side="b" data-key="h" draggable="true"><span class="tag">h</span><span>Một hệ thống chất lượng tập trung với quá trình tổ chức và các điều kiện để thiết lập, thực thi, kiểm soát, lưu trữ, truy xuất và báo cáo các nghiên cứu an toàn về môi trường và sức khỏe lĩnh vực phi lâm sàng</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="match-msg" data-msg="B" role="status"></p>
+    <div class="btn-row">
+      <button class="btn" type="button" data-check="B">Kiểm tra Phần B</button>
+      <button class="btn ghost" type="button" data-reset="B" disabled>Làm lại Phần B</button>
+    </div>
+    <div class="feedback" data-feedback="B"></div>
+    <p class="case-status" id="hd5-status" aria-live="polite">Chưa hoàn thành</p>
+  </section>
+
+  <!-- ================= HĐ6 ================= -->
+  <section class="act" id="hd6">
+    <h2>HĐ6 — Viết phương án kiểm soát quy trình và an toàn phòng thí nghiệm</h2>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 5: Thực hành tốt phòng kiểm nghiệm thuốc (GLP) · LO4, LO6, LO8 · khoảng 15 phút</p>
+    <div class="de-bai"><strong>Đề bài:</strong> Hãy viết phương án của bạn (3–5 câu cho mỗi tình huống), trả lời đúng các câu hỏi (a), (b), (c) trong từng tình huống.</div>
+
+    <div class="case" data-case="1">
+      <h3>Tình huống 1 — Một cơ sở sản xuất thuốc mới thành lập phòng kiểm nghiệm thuốc</h3>
+      <p class="stem">Một cơ sở sản xuất thuốc mới thành lập phòng kiểm nghiệm thuốc. Phòng có Trưởng phòng nghiên cứu do người quản lý cơ sở thử nghiệm chỉ định, các phòng chuyên môn, bộ phận đăng ký mẫu và bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng.</p>
+      <p class="ask">Hãy viết phương án của bạn (3–5 câu), trả lời: (a) Trưởng phòng nghiên cứu chịu trách nhiệm gì về việc tuân thủ GLP; (b) nhân viên đảm bảo chất lượng phải đáp ứng yêu cầu nào và chịu trách nhiệm với ai; (c) bộ phận đăng ký mẫu và bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng có nhiệm vụ gì.</p>
+      <textarea class="answer" rows="6" placeholder="Viết phương án của bạn tại đây…" aria-label="Phương án tình huống 1"></textarea>
+      <div class="btn-row">
+        <button class="btn" type="button" data-model="1">Nộp phương án</button>
+      </div>
+      <div class="hint-box" data-hint-box="1" hidden>
+        <p data-empty-prompt="1" hidden><strong>Hãy viết phương án (3–5 câu) trước khi nộp.</strong></p>
+        <div data-hint-body="1">
+          <p><strong>Gợi ý ôn tập</strong></p>
+          <p>Ôn lại cơ cấu tổ chức và trách nhiệm nhân sự trong phòng kiểm nghiệm: Trưởng phòng nghiên cứu, nhân viên đảm bảo chất lượng, bộ phận đăng ký mẫu và bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng.</p>
+          <p><strong>Tự kiểm tra lại phương án của bạn:</strong></p>
+          <ul class="selfcheck">
+            <li>Đã nêu đúng trách nhiệm của Trưởng phòng nghiên cứu về việc tuân thủ GLP?</li>
+            <li>Đã nêu đúng yêu cầu đối với nhân viên đảm bảo chất lượng và người mà nhân viên này chịu trách nhiệm trực tiếp?</li>
+            <li>Đã nêu đúng nhiệm vụ của bộ phận đăng ký mẫu và bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng?</li>
+          </ul>
+          <div class="retry-reminder"><p>Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</p></div>
+        </div>
+      </div>
+      <div class="model" data-model-box="1">
+        <div class="model-text">
+          <p><strong>Đáp án mẫu:</strong> Trưởng phòng nghiên cứu là người đầu mối kiểm soát cốt lõi cho toàn bộ nghiên cứu, chịu hoàn toàn trách nhiệm về việc tuân thủ GLP của tất cả các hoạt động trong nghiên cứu, chịu trách nhiệm về tính đầy đủ của đề cương nghiên cứu và tính chính xác của việc tiến hành nghiên cứu, kể cả các phần giao cho địa điểm thử nghiệm khác. Nhân viên đảm bảo chất lượng chịu trách nhiệm trực tiếp với người quản lý, phải thành thạo các quy trình thử nghiệm và không được liên quan đến việc thực hiện thử nghiệm. Bộ phận đăng ký mẫu nhận mẫu và các tài liệu kèm theo, phân phát mẫu đến các phòng chuyên môn và trả lời kết quả kiểm nghiệm; bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng đảm bảo cung cấp đầy đủ các tiêu chuẩn chất lượng cập nhật và các tài liệu liên quan cho các phòng chuyên môn.</p>
+        </div>
+        <p class="hint"><strong>Gợi ý tự chấm:</strong> So sánh từng ý trong phương án của bạn với đáp án mẫu: có nêu đúng trách nhiệm của Trưởng phòng nghiên cứu? có nêu đúng yêu cầu và trách nhiệm của nhân viên đảm bảo chất lượng? có nêu đúng nhiệm vụ của hai bộ phận?</p>
+        <ul class="criteria">
+          <li><label><input type="checkbox" data-case-points="1" data-points="3" /><span>Đúng phân công nhân sự và trách nhiệm (Trưởng phòng nghiên cứu, nhân viên đảm bảo chất lượng, bộ phận đăng ký mẫu, bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng)</span><span class="pts">3 điểm</span></label></li>
+          <li><label><input type="checkbox" data-case-points="1" data-points="4" /><span>Đúng căn cứ từ bài giảng (tần số hiệu chỉnh, nội dung hồ sơ kiểm nghiệm, quy trình kiểm soát quy trình, an toàn) và đúng nguyên tắc xử lý thiết bị</span><span class="pts">4 điểm</span></label></li>
+          <li><label><input type="checkbox" data-case-points="1" data-points="3" /><span>Đúng nguyên tắc kiểm soát quy trình và an toàn, diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label></li>
+        </ul>
+        <p class="case-score" data-case-score="1">Điểm tự chấm tình huống 1: 0/10</p>
+      </div>
+      <p class="case-status" data-case-status="1" aria-live="polite">Chưa nộp phương án</p>
+    </div>
+
+    <div class="case" data-case="2">
+      <h3>Tình huống 2 — Máy HPLC cho kết quả không đáng tin cậy</h3>
+      <p class="stem">Trong quá trình kiểm nghiệm một mẫu thuốc, máy HPLC cho kết quả không đáng tin cậy. Cùng lúc đó, một kiểm nghiệm viên mới bắt đầu làm việc với hóa chất và thiết bị áp lực trong phòng.</p>
+      <p class="ask">Hãy viết phương án của bạn (3–5 câu), trả lời: (a) phải xử lý máy HPLC như thế nào và khi nào mới được phép sử dụng lại; (b) hồ sơ kiểm nghiệm của mẫu thuốc này phải có những nội dung nào trước khi ban hành phiếu kiểm nghiệm; (c) kiểm nghiệm viên mới phải được huấn luyện những nội dung an toàn nào.</p>
+      <textarea class="answer" rows="6" placeholder="Viết phương án của bạn tại đây…" aria-label="Phương án tình huống 2"></textarea>
+      <div class="btn-row">
+        <button class="btn" type="button" data-model="2">Nộp phương án</button>
+      </div>
+      <div class="hint-box" data-hint-box="2" hidden>
+        <p data-empty-prompt="2" hidden><strong>Hãy viết phương án (3–5 câu) trước khi nộp.</strong></p>
+        <div data-hint-body="2">
+          <p><strong>Gợi ý ôn tập</strong></p>
+          <p>Ôn lại cách xử lý thiết bị cho kết quả không đáng tin cậy, nội dung bắt buộc của hồ sơ kiểm nghiệm và 4 nội dung huấn luyện an toàn tới từng cá nhân.</p>
+          <p><strong>Tự kiểm tra lại phương án của bạn:</strong></p>
+          <ul class="selfcheck">
+            <li>Đã nêu đúng cách xử lý máy HPLC và điều kiện để được sử dụng lại?</li>
+            <li>Đã liệt kê đúng các nội dung bắt buộc của hồ sơ kiểm nghiệm trước khi ban hành phiếu kiểm nghiệm?</li>
+            <li>Đã nêu đúng 4 nội dung huấn luyện an toàn cho kiểm nghiệm viên mới?</li>
+          </ul>
+          <div class="retry-reminder"><p>Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</p></div>
+        </div>
+      </div>
+      <div class="model" data-model-box="2">
+        <div class="model-text">
+          <p><strong>Đáp án mẫu:</strong> Máy HPLC cho kết quả không đáng tin cậy phải được đánh dấu và dán nhãn rõ ràng, không được đưa vào sử dụng mà phải cách ly, chờ sửa chữa cho tới khi kiểm tra lại và kết quả hiệu chỉnh đạt yêu cầu mới được phép sử dụng. Hồ sơ kiểm nghiệm phải có mã số đăng ký của mẫu, ngày yêu cầu và ngày hoàn thành thử nghiệm, tên và chữ ký của kiểm nghiệm viên, tham chiếu tới tiêu chuẩn chất lượng và phương pháp thử nghiệm, tên, mã số của thiết bị thử nghiệm, tên, mã, số lô của chất chuẩn, hóa chất và dung môi, các kết quả thử nghiệm thu được, đánh giá kết quả và kết luận cuối cùng được phê duyệt và có chữ ký của người giám sát, trước khi ban hành phiếu kiểm nghiệm. Kiểm nghiệm viên mới phải được huấn luyện tới từng cá nhân về an toàn phòng cháy chữa cháy, an toàn điện, an toàn sử dụng thiết bị áp lực và an toàn sử dụng hóa chất, theo quy tắc an toàn phù hợp với quy định của pháp luật.</p>
+        </div>
+        <p class="hint"><strong>Gợi ý tự chấm:</strong> So sánh từng ý trong phương án của bạn với đáp án mẫu: có nêu đúng trình tự xử lý thiết bị? có nêu đủ nội dung hồ sơ kiểm nghiệm? có nêu đúng 4 nội dung huấn luyện an toàn?</p>
+        <ul class="criteria">
+          <li><label><input type="checkbox" data-case-points="2" data-points="3" /><span>Đúng phân công nhân sự và trách nhiệm (Trưởng phòng nghiên cứu, nhân viên đảm bảo chất lượng, bộ phận đăng ký mẫu, bộ phận lưu trữ hồ sơ tiêu chuẩn chất lượng)</span><span class="pts">3 điểm</span></label></li>
+          <li><label><input type="checkbox" data-case-points="2" data-points="4" /><span>Đúng căn cứ từ bài giảng (tần số hiệu chỉnh, nội dung hồ sơ kiểm nghiệm, quy trình kiểm soát quy trình, an toàn) và đúng nguyên tắc xử lý thiết bị</span><span class="pts">4 điểm</span></label></li>
+          <li><label><input type="checkbox" data-case-points="2" data-points="3" /><span>Đúng nguyên tắc kiểm soát quy trình và an toàn, diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label></li>
+        </ul>
+        <p class="case-score" data-case-score="2">Điểm tự chấm tình huống 2: 0/10</p>
+      </div>
+      <p class="case-status" data-case-status="2" aria-live="polite">Chưa nộp phương án</p>
+    </div>
+
+    <div class="grand-score" id="hd6-total" role="status"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var REMINDER_PT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+  function hintBoxHTML_PT(hints) {
+    if (!hints || !hints.length) return "";
+    var items = hints.map(function (h) { return "<li>" + h + "</li>"; }).join("");
+    return '<div class="hint-box"><p><strong>Gợi ý ôn tập</strong></p><ul>' + items + "</ul></div>";
+  }
+  function reminderHTML_PT() {
+    return '<div class="retry-reminder"><p>' + REMINDER_PT + "</p></div>";
+  }
+  var HINTS_HD4 = {
+    1: "Ôn lại tần số hiệu chỉnh: máy đo pH được đánh giá bằng dung dịch đệm chuẩn trước khi sử dụng.",
+    2: "Ôn lại tần số hiệu chỉnh: máy quang phổ hấp thu tử ngoại hiệu chỉnh hàng tháng.",
+    3: "Ôn lại tần số hiệu chỉnh: máy quang phổ hấp thu tử ngoại được kiểm tra hàng tuần về độ tin cậy của bước sóng.",
+    4: "Ôn lại tần số hiệu chỉnh: cân phân tích và máy HPLC hiệu chỉnh 6 tháng một lần.",
+    5: "Ôn lại yêu cầu về hóa chất: nước sử dụng trong phòng thử nghiệm được coi như một loại thuốc thử.",
+    6: "Ôn lại yêu cầu về thuốc thử: thuốc thử phải được mua từ nhà cung cấp uy tín đã được phê duyệt.",
+    7: "Ôn lại chất chuẩn: chất chuẩn đối chiếu gốc được chấp nhận mà không cần so sánh với hóa chất khác.",
+    8: "Ôn lại chất chuẩn: chuẩn đối chiếu thứ cấp được hiệu chuẩn bằng cách so sánh với chuẩn gốc."
+  };
+
+  /* ============ HĐ4: điền khuyết ============ */
+  var ANSWERS = {
+    1: { show: "trước khi sử dụng", accept: ["trước khi sử dụng"] },
+    2: { show: "hàng tháng", accept: ["hàng tháng"] },
+    3: { show: "hàng tuần", accept: ["hàng tuần"] },
+    4: { show: "6 tháng một lần", accept: ["6 tháng một lần", "6 tháng 1 lần"] },
+    5: { show: "một loại thuốc thử", accept: ["một loại thuốc thử"] },
+    6: { show: "uy tín đã được phê duyệt", accept: ["uy tín đã được phê duyệt"] },
+    7: { show: "gốc", accept: ["gốc"] },
+    8: { show: "thứ cấp", accept: ["thứ cấp"] }
+  };
+  function norm(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[–—]/g, "-")
+      .replace(/\s+/g, "");
+  }
+  var hd4State = { attempts: 0, retryUsed: false, done: false };
+  var hd4Feedback = document.getElementById("hd4-feedback");
+  var hd4Tip = "Đúng 8/8. Ba tần số hiệu chỉnh (trước khi sử dụng — hàng tháng — 6 tháng một lần) — học theo cặp “thiết bị – tần số”; kiểm tra hàng tuần về độ tin cậy của bước sóng không thay thế hiệu chỉnh hàng tháng; chuẩn gốc được chấp nhận mà không cần so sánh, chuẩn thứ cấp được hiệu chuẩn bằng cách so sánh với chuẩn gốc.";
+  function hd4Clear() {
+    for (var n = 1; n <= 8; n++) {
+      var input = document.getElementById("b" + n);
+      input.value = "";
+      input.classList.remove("right", "wrong");
+      var note = document.querySelector('[data-note="' + n + '"]');
+      note.classList.remove("show");
+      note.textContent = "";
+    }
+    hd4Feedback.classList.remove("show");
+    hd4Feedback.innerHTML = "";
+  }
+  document.getElementById("hd4-check").addEventListener("click", function () {
+    if (hd4State.done) return;
+    hd4State.attempts++;
+    var score = 0, wrongNs = [];
+    var results = {};
+    for (var n = 1; n <= 8; n++) {
+      var input = document.getElementById("b" + n);
+      var val = norm(input.value);
+      var ok = ANSWERS[n].accept.some(function (a) { return norm(a) === val; });
+      results[n] = ok;
+      input.classList.remove("right", "wrong");
+      if (ok) { score++; input.classList.add("right"); }
+      else { input.classList.add("wrong"); wrongNs.push(n); }
+    }
+    var showAnswers = hd4State.attempts >= 2 || score === 8;
+    for (var m = 1; m <= 8; m++) {
+      var note = document.querySelector('[data-note="' + m + '"]');
+      if (!results[m] && showAnswers) {
+        note.textContent = "→ Đáp án: " + ANSWERS[m].show;
+        note.classList.add("show");
+      } else {
+        note.classList.remove("show");
+        note.textContent = "";
+      }
+    }
+    if (score === 8) {
+      hd4State.done = true;
+      hd4Feedback.innerHTML = '<span class="score">Hoàn thành — đúng 8/8.</span> ' + hd4Tip;
+      hd4Feedback.classList.add("show");
+      document.getElementById("hd4-check").disabled = true;
+      document.getElementById("hd4-reset").disabled = true;
+    } else if (hd4State.attempts === 1) {
+      var hints4 = wrongNs.map(function (n) { return HINTS_HD4[n]; }).filter(Boolean);
+      hd4Feedback.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + score + '/8.</span> Các ô đúng đã tô xanh; các ô tô đỏ chưa đúng. Bấm “Làm lại” để điền lại từ đầu — chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hints4) + reminderHTML_PT();
+      hd4Feedback.classList.add("show");
+      document.getElementById("hd4-reset").disabled = false;
+    } else {
+      hd4Feedback.innerHTML = '<span class="score">Đúng ' + score + '/8 — chưa hoàn thành.</span> Đáp án đúng của các ô chưa đúng hiện ngay sau mỗi ô. ' + hd4Tip;
+      hd4Feedback.classList.add("show");
+      document.getElementById("hd4-check").disabled = true;
+      document.getElementById("hd4-reset").disabled = true;
+    }
+  });
+  document.getElementById("hd4-reset").addEventListener("click", function () {
+    if (hd4State.done || hd4State.attempts !== 1 || hd4State.retryUsed) return;
+    hd4State.retryUsed = true;
+    hd4Clear();
+    document.getElementById("hd4-reset").disabled = true;
+  });
+
+  /* ============ HĐ5: kéo–thả phân loại + nối cột ============ */
+  var HD5_TIP = "Điểm dễ nhầm: vắc xin, máu và sản phẩm sinh học không thuộc phạm vi áp dụng của GLP cho phòng thí nghiệm của cơ sở sản xuất thuốc; ý “g” là định nghĩa của Phiếu kiểm nghiệm và ý “h” là định nghĩa GLP theo OECD, không phải định nghĩa của thuật ngữ nào trong Cột A.";
+  var hd5Done = { A: false, B: false };
+  function updateHd5Status() {
+    var el = document.getElementById("hd5-status");
+    if (hd5Done.A && hd5Done.B) {
+      el.textContent = "Hoàn thành — đúng 16/16 (Phần A 10/10, Phần B 6/6). " + HD5_TIP;
+    } else if (hd5Done.A || hd5Done.B) {
+      el.textContent = "Đã hoàn thành " + (hd5Done.A ? "Phần A" : "Phần B") + " — còn một phần chưa hoàn thành.";
+    }
+  }
+  function msgOf(part) { return document.querySelector('[data-msg="' + part + '"]'); }
+  function fbOf(part) { return document.querySelector('[data-feedback="' + part + '"]'); }
+  function setMsg(part, text, cls) {
+    var m = msgOf(part);
+    m.textContent = text;
+    m.className = "match-msg" + (cls ? " " + cls : "");
+  }
+  function checkBtn(part) { return document.querySelector('[data-check="' + part + '"]'); }
+  function resetBtn(part) { return document.querySelector('[data-reset="' + part + '"]'); }
+
+  /* ---------- Phần A: kéo–thả mẫu thử vào phạm vi áp dụng ---------- */
+  var CARDS_A = {
+    a1: { bin: "in" }, a2: { bin: "in" }, a3: { bin: "in" }, a4: { bin: "in" },
+    a5: { bin: "in" }, a6: { bin: "in" }, a7: { bin: "in" },
+    a8: { bin: "out" }, a9: { bin: "out" }, a10: { bin: "out" }
+  };
+  var BIN_NAMES = { "in": "Thuộc phạm vi áp dụng của GLP", "out": "Không thuộc phạm vi áp dụng của GLP" };
+  var HINTS_A = {
+    a1: "Ôn lại phạm vi áp dụng: dược phẩm thuộc phạm vi áp dụng.",
+    a2: "Ôn lại phạm vi áp dụng: hóa chất bảo vệ thực vật thuộc phạm vi áp dụng.",
+    a3: "Ôn lại phạm vi áp dụng: mỹ phẩm thuộc phạm vi áp dụng.",
+    a4: "Ôn lại phạm vi áp dụng: thuốc thú y thuộc phạm vi áp dụng.",
+    a5: "Ôn lại phạm vi áp dụng: phụ gia thực phẩm thuộc phạm vi áp dụng.",
+    a6: "Ôn lại phạm vi áp dụng: phụ gia thức ăn chăn nuôi thuộc phạm vi áp dụng.",
+    a7: "Ôn lại phạm vi áp dụng: hóa chất công nghiệp thuộc phạm vi áp dụng.",
+    a8: "Ôn lại phạm vi áp dụng: vắc xin không thuộc phạm vi áp dụng.",
+    a9: "Ôn lại phạm vi áp dụng: máu không thuộc phạm vi áp dụng.",
+    a10: "Ôn lại phạm vi áp dụng: sản phẩm sinh học không thuộc phạm vi áp dụng."
+  };
+  var TOTAL_A = 10;
+  var stateA = { attempts: 0, checked: false, done: false };
+  var selectedCard = null;
+  var bankA = document.getElementById("bank-a");
+  function cardText(cardId) {
+    var card = document.querySelector('[data-card="' + cardId + '"]');
+    return card ? card.textContent.trim().replace(/\s+/g, " ") : cardId;
+  }
+  function placedBin(cardId) {
+    var card = document.querySelector('[data-card="' + cardId + '"]');
+    if (!card) return null;
+    var bin = card.closest(".bin");
+    return bin ? bin.getAttribute("data-bin") : null;
+  }
+  function placeCardA(cardId, binKey) {
+    if (stateA.checked || stateA.done) return;
+    var card = document.querySelector('[data-card="' + cardId + '"]');
+    if (!card) return;
+    var target = binKey ? document.querySelector('#bins-a .bin[data-bin="' + binKey + '"] .bin-body') : bankA;
+    if (target) target.appendChild(card);
+    card.classList.remove("selected");
+    if (selectedCard === card) selectedCard = null;
+  }
+  bankA.addEventListener("click", function (ev) {
+    var card = ev.target.closest(".dcard");
+    if (!card || stateA.checked || stateA.done || card.disabled) return;
+    bankA.querySelectorAll(".dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+    document.querySelectorAll("#bins-a .dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+    card.classList.add("selected");
+    selectedCard = card;
+    setMsg("A", "Đã chọn thẻ “" + cardText(card.getAttribute("data-card")) + "” — giờ chạm ô đích.", "");
+  });
+  document.querySelectorAll("#bins-a .bin").forEach(function (bin) {
+    bin.addEventListener("click", function (ev) {
+      if (stateA.checked || stateA.done) return;
+      var cardInBin = ev.target.closest(".dcard");
+      if (cardInBin && !cardInBin.disabled) {
+        bankA.querySelectorAll(".dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+        document.querySelectorAll("#bins-a .dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+        cardInBin.classList.add("selected");
+        selectedCard = cardInBin;
+        return;
+      }
+      if (selectedCard) placeCardA(selectedCard.getAttribute("data-card"), bin.getAttribute("data-bin"));
+    });
+    bin.addEventListener("dragover", function (ev) { ev.preventDefault(); bin.classList.add("drag-over"); });
+    bin.addEventListener("dragleave", function () { bin.classList.remove("drag-over"); });
+    bin.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      bin.classList.remove("drag-over");
+      var id = ev.dataTransfer.getData("text/plain");
+      if (id) placeCardA(id, bin.getAttribute("data-bin"));
+    });
+  });
+  bankA.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+  bankA.addEventListener("drop", function (ev) {
+    ev.preventDefault();
+    var id = ev.dataTransfer.getData("text/plain");
+    if (id) placeCardA(id, null);
+  });
+  document.querySelectorAll(".dcard").forEach(function (card) {
+    card.addEventListener("dragstart", function (ev) {
+      if (stateA.checked || stateA.done) { ev.preventDefault(); return; }
+      ev.dataTransfer.setData("text/plain", card.getAttribute("data-card"));
+      ev.dataTransfer.effectAllowed = "move";
+    });
+  });
+  checkBtn("A").addEventListener("click", function () {
+    if (stateA.done || stateA.checked) return;
+    stateA.attempts++;
+    stateA.checked = true;
+    var correct = 0, wrongIds = [], unplaced = 0;
+    Object.keys(CARDS_A).forEach(function (cardId) {
+      var card = document.querySelector('[data-card="' + cardId + '"]');
+      var binKey = placedBin(cardId);
+      card.classList.remove("selected");
+      card.draggable = false;
+      if (binKey && CARDS_A[cardId].bin === binKey) {
+        correct++;
+        card.classList.add("matched");
+        card.disabled = true;
+      } else {
+        card.classList.add("wrong-mark");
+        if (!binKey) unplaced++;
+        wrongIds.push(cardId);
+      }
+    });
+    selectedCard = null;
+    checkBtn("A").disabled = true;
+    var fb = fbOf("A");
+    if (correct >= TOTAL_A) {
+      stateA.done = true;
+      hd5Done.A = true;
+      setMsg("A", "", "");
+      fb.innerHTML = '<span class="score">Hoàn thành — đúng 10/10.</span> ' + HD5_TIP;
+      fb.classList.add("show");
+      resetBtn("A").disabled = true;
+      updateHd5Status();
+    } else if (stateA.attempts === 1) {
+      setMsg("A", "Đúng " + correct + "/" + TOTAL_A + (unplaced ? " — còn " + unplaced + " thẻ chưa xếp." : "."), "warn");
+      var hintsA = wrongIds.map(function (id) { return HINTS_A[id]; }).filter(Boolean);
+      fb.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + correct + '/' + TOTAL_A + '.</span> Các thẻ viền đỏ chưa đúng (thẻ viền xanh đã đúng và giữ nguyên). Bấm “Làm lại Phần A” để xếp lại từ đầu — mỗi phần chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hintsA) + reminderHTML_PT();
+      fb.classList.add("show");
+      resetBtn("A").disabled = false;
+    } else {
+      var html = '<span class="score">Đúng ' + correct + '/' + TOTAL_A + ' — chưa hoàn thành.</span> Đáp án đúng của các thẻ chưa đúng:';
+      html += "<ul>";
+      wrongIds.forEach(function (cardId) {
+        var info = CARDS_A[cardId];
+        html += "<li>“" + cardText(cardId) + "” → ô đúng: <b>" + BIN_NAMES[info.bin] + "</b>.</li>";
+      });
+      html += "</ul><p>" + HD5_TIP + "</p>";
+      setMsg("A", "Đúng " + correct + "/" + TOTAL_A + " — xem đáp án đúng ở dưới.", "warn");
+      fb.innerHTML = html;
+      fb.classList.add("show");
+      resetBtn("A").disabled = true;
+    }
+  });
+  resetBtn("A").addEventListener("click", function () {
+    if (stateA.done || stateA.attempts !== 1) return;
+    stateA.checked = false;
+    selectedCard = null;
+    document.querySelectorAll("#bank-a .dcard, #bins-a .dcard").forEach(function (card) {
+      bankA.appendChild(card);
+      card.classList.remove("matched", "selected", "wrong-mark");
+      card.draggable = true;
+      card.disabled = false;
+    });
+    setMsg("A", "", "");
+    var fb = fbOf("A");
+    fb.classList.remove("show");
+    fb.innerHTML = "";
+    checkBtn("A").disabled = false;
+    resetBtn("A").disabled = true;
+  });
+
+  /* ---------- Phần B: nối thuật ngữ với định nghĩa ---------- */
+  var PARTB = {
+    pairs: { "1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f" },
+    traps: {
+      g: "Ý gây nhiễu: ý “g” là định nghĩa của Phiếu kiểm nghiệm, không phải định nghĩa của thuật ngữ nào trong Cột A.",
+      h: "Ý gây nhiễu: ý “h” là định nghĩa GLP theo OECD, không phải định nghĩa của thuật ngữ nào trong Cột A."
+    },
+    selectedA: null
+  };
+  var HINTS_B = {
+    1: "Ôn lại thuật ngữ Tiêu chuẩn chấp nhận của kết quả phân tích: các giá trị được xác định trước và được văn bản hóa.",
+    2: "Ôn lại thuật ngữ Báo cáo kết quả phân tích: báo cáo thường bao gồm mô tả quy trình thử nghiệm, kết quả, thảo luận và kết luận.",
+    3: "Ôn lại thuật ngữ Độ không đảm bảo đo: tham số không âm đặc trưng cho sự phân tán của các giá trị bằng số.",
+    4: "Ôn lại thuật ngữ Kiểm nghiệm: tất cả các biện pháp được thực hiện để đảm bảo nguyên liệu và thành phẩm phù hợp với tiêu chuẩn chất lượng.",
+    5: "Ôn lại thuật ngữ Hệ thống quản lý chất lượng: cơ cấu hạ tầng thích hợp bao gồm cơ cấu tổ chức, quy trình và nguồn lực.",
+    6: "Ôn lại thuật ngữ Sổ tay chất lượng: tài liệu mô tả các yếu tố của hệ thống quản lý chất lượng."
+  };
+  var stateB = { attempts: 0, checked: false, done: false, pairsMade: {} };
+  var gridB = document.querySelector('.match-grid[data-part="B"]');
+  function bTagText(bKey) { return "→ ý " + bKey; }
+  function showPairTag(aChip, bKey) {
+    var old = aChip.querySelector(".match-to");
+    if (old) old.remove();
+    var tag = document.createElement("span");
+    tag.className = "match-to";
+    tag.textContent = bTagText(bKey);
+    aChip.appendChild(tag);
+    aChip.classList.add("paired");
+  }
+  function attemptPairB(aKey, bKey) {
+    if (stateB.checked || stateB.done) return;
+    var aChip = gridB.querySelector('[data-side="a"][data-key="' + aKey + '"]');
+    if (!aChip || aChip.classList.contains("matched")) return;
+    if (stateB.pairsMade[aKey] === bKey) {
+      delete stateB.pairsMade[aKey];
+      var old = aChip.querySelector(".match-to");
+      if (old) old.remove();
+      aChip.classList.remove("paired");
+      setMsg("B", "Đã gỡ cặp của thuật ngữ " + aKey + " — chạm lại ý khác để nối lại.", "");
+      return;
+    }
+    stateB.pairsMade[aKey] = bKey;
+    showPairTag(aChip, bKey);
+    if (PARTB.selectedA === aChip) PARTB.selectedA = null;
+    aChip.classList.remove("selected");
+    setMsg("B", "Đã nối thuật ngữ " + aKey + " với ý " + bKey + " — nối xong cả 6 thuật ngữ rồi bấm “Kiểm tra Phần B”.", "");
+  }
+  gridB.addEventListener("click", function (ev) {
+    var chip = ev.target.closest(".chip");
+    if (!chip || chip.classList.contains("matched") || stateB.checked || stateB.done) return;
+    if (chip.dataset.side === "a") {
+      gridB.querySelectorAll('[data-side="a"].selected').forEach(function (c) { c.classList.remove("selected"); });
+      chip.classList.add("selected");
+      PARTB.selectedA = chip;
+      setMsg("B", "Đã chọn thuật ngữ " + chip.dataset.key + " ở Cột A — giờ chạm ý tương ứng ở Cột B.", "");
+    } else {
+      if (PARTB.selectedA) {
+        attemptPairB(PARTB.selectedA.dataset.key, chip.dataset.key);
+      } else {
+        setMsg("B", "Hãy chạm một thuật ngữ ở Cột A trước, rồi chạm ý tương ứng ở Cột B.", "warn");
+      }
+    }
+  });
+  gridB.querySelectorAll('[data-side="a"]').forEach(function (chip) {
+    chip.addEventListener("dragstart", function (ev) {
+      if (stateB.checked || stateB.done) { ev.preventDefault(); return; }
+      ev.dataTransfer.setData("text/plain", "B:" + chip.dataset.key);
+      ev.dataTransfer.effectAllowed = "link";
+    });
+  });
+  gridB.querySelectorAll('[data-side="b"]').forEach(function (chip) {
+    chip.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+    chip.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      var data = (ev.dataTransfer.getData("text/plain") || "").split(":");
+      if (data.length === 2 && data[0] === "B") attemptPairB(data[1], chip.dataset.key);
+    });
+  });
+  checkBtn("B").addEventListener("click", function () {
+    if (stateB.done || stateB.checked) return;
+    stateB.attempts++;
+    stateB.checked = true;
+    var correct = 0, wrongKeys = [], unpicked = 0;
+    Object.keys(PARTB.pairs).forEach(function (aKey) {
+      var aChip = gridB.querySelector('[data-side="a"][data-key="' + aKey + '"]');
+      aChip.classList.remove("selected");
+      var made = stateB.pairsMade[aKey];
+      if (made && PARTB.pairs[aKey] === made) {
+        correct++;
+        aChip.classList.add("matched");
+        aChip.classList.remove("paired");
+        aChip.disabled = true;
+      } else {
+        aChip.classList.add("wrong-mark");
+        if (!made) unpicked++;
+        wrongKeys.push(aKey);
+      }
+    });
+    PARTB.selectedA = null;
+    checkBtn("B").disabled = true;
+    var fb = fbOf("B");
+    if (correct >= 6) {
+      stateB.done = true;
+      hd5Done.B = true;
+      setMsg("B", "", "");
+      fb.innerHTML = '<span class="score">Hoàn thành — đúng 6/6.</span> ' + HD5_TIP;
+      fb.classList.add("show");
+      resetBtn("B").disabled = true;
+      updateHd5Status();
+    } else if (stateB.attempts === 1) {
+      setMsg("B", "Đúng " + correct + "/6" + (unpicked ? " — còn " + unpicked + " thuật ngữ chưa nối." : "."), "warn");
+      var hintsB = wrongKeys.map(function (k) { return HINTS_B[k]; }).filter(Boolean);
+      fb.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + correct + '/6.</span> Các ý viền đỏ chưa đúng (ý viền xanh đã đúng và giữ nguyên). Bấm “Làm lại Phần B” để nối lại từ đầu — mỗi phần chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hintsB) + reminderHTML_PT();
+      fb.classList.add("show");
+      resetBtn("B").disabled = false;
+    } else {
+      var html = '<span class="score">Đúng ' + correct + '/6 — chưa hoàn thành.</span> Đáp án đúng của các ý chưa đúng:';
+      html += "<ul>";
+      wrongKeys.forEach(function (aKey) {
+        var right = PARTB.pairs[aKey];
+        var made = stateB.pairsMade[aKey];
+        var trapNote = (made && PARTB.traps[made]) ? " " + PARTB.traps[made] : "";
+        html += "<li>Thuật ngữ " + aKey + " → ý đúng: <b>" + right + "</b>." + trapNote + "</li>";
+      });
+      html += "</ul><p>" + HD5_TIP + "</p>";
+      setMsg("B", "Đúng " + correct + "/6 — xem đáp án đúng ở dưới.", "warn");
+      fb.innerHTML = html;
+      fb.classList.add("show");
+      resetBtn("B").disabled = true;
+    }
+  });
+  resetBtn("B").addEventListener("click", function () {
+    if (stateB.done || stateB.attempts !== 1) return;
+    stateB.checked = false;
+    stateB.pairsMade = {};
+    PARTB.selectedA = null;
+    gridB.querySelectorAll(".chip").forEach(function (c) {
+      c.classList.remove("matched", "selected", "wrong-mark", "paired");
+      c.disabled = false;
+      var t = c.querySelector(".match-to");
+      if (t) t.remove();
+    });
+    setMsg("B", "", "");
+    var fb = fbOf("B");
+    fb.classList.remove("show");
+    fb.innerHTML = "";
+    checkBtn("B").disabled = false;
+    resetBtn("B").disabled = true;
+  });
+
+  /* ============ HĐ6: tự luận + tự chấm ============ */
+  var hd6State = { 1: { attempts: 0 }, 2: { attempts: 0 } };
+  document.querySelectorAll("[data-model]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var n = btn.getAttribute("data-model");
+      var st = hd6State[n];
+      var box = document.querySelector('[data-model-box="' + n + '"]');
+      var hintBox = document.querySelector('[data-hint-box="' + n + '"]');
+      var emptyPrompt = document.querySelector('[data-empty-prompt="' + n + '"]');
+      var hintBody = document.querySelector('[data-hint-body="' + n + '"]');
+      var ta = document.querySelector('.case[data-case="' + n + '"] textarea.answer');
+      var statusEl = document.querySelector('[data-case-status="' + n + '"]');
+      if (st.attempts === 0) {
+        if (!ta || !ta.value.trim()) {
+          hintBox.hidden = false;
+          emptyPrompt.hidden = false;
+          hintBody.hidden = true;
+          return;
+        }
+        st.attempts = 1;
+        emptyPrompt.hidden = true;
+        hintBody.hidden = false;
+        hintBox.hidden = false;
+        btn.textContent = "Nộp lần 2 và xem đáp án mẫu";
+        statusEl.textContent = "Đã nộp lần 1 — xem gợi ý ôn tập, sửa phương án rồi nộp lần 2.";
+      } else if (st.attempts === 1) {
+        st.attempts = 2;
+        box.classList.add("show");
+        btn.textContent = "Ẩn đáp án mẫu";
+        statusEl.textContent = "Hoàn thành — đã nộp phương án và xem đáp án mẫu.";
+        updateHd6Total();
+      } else {
+        var open = box.classList.toggle("show");
+        btn.textContent = open ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu";
+        updateHd6Total();
+      }
+    });
+  });
+  function caseScore(n) {
+    var sum = 0;
+    document.querySelectorAll('[data-case-points="' + n + '"]').forEach(function (cb) {
+      if (cb.checked) sum += parseInt(cb.getAttribute("data-points"), 10);
+    });
+    return sum;
+  }
+  function updateHd6Total() {
+    var s1 = caseScore(1), s2 = caseScore(2);
+    var el1 = document.querySelector('[data-case-score="1"]');
+    var el2 = document.querySelector('[data-case-score="2"]');
+    if (el1) el1.textContent = "Điểm tự chấm tình huống 1: " + s1 + "/10";
+    if (el2) el2.textContent = "Điểm tự chấm tình huống 2: " + s2 + "/10";
+    var total = document.getElementById("hd6-total");
+    var anyOpen = document.querySelectorAll(".model.show").length > 0;
+    if (anyOpen) {
+      total.textContent = "Tổng điểm tự chấm HĐ6: " + (s1 + s2) + "/20";
+      total.classList.add("show");
+    } else {
+      total.classList.remove("show");
+    }
+  }
+  document.querySelectorAll("[data-case-points]").forEach(function (cb) {
+    cb.addEventListener("change", updateHd6Total);
+  });
+})();
+</script>
+</body>
+</html>
